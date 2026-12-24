@@ -1,5 +1,14 @@
 # Custo Amigo
 
+## Por publicar
+
+App 1.1.0+2.
+
+- Modo offline: a sessão mantém-se sem servidor; perfil, listas, detalhes e fotos já vistos ficam no telemóvel.
+- Ecrã "Sobre", com versão, créditos e licenças.
+- Ecrã "Apoie o Custo Amigo" com PIX (QR Code e copia e cola). Configurar em **Tools > Config**:
+  `support.pix_key`, `support.pix_name` e, opcional, `support.pix_city`.
+
 ## 1.0.0 - 2026-12-24
 
 Base: Admin Base 1.0.0. App: 1.0.0+1.

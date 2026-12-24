@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\v1\Mobile\MyAnimalController as AppMyAnimalControll
 use App\Http\Controllers\Api\v1\Mobile\MyClinicController as AppMyClinicController;
 use App\Http\Controllers\Api\v1\Mobile\MyOrganizationController as AppMyOrganizationController;
 use App\Http\Controllers\Api\v1\Mobile\OrganizationController as AppOrganizationController;
+use App\Http\Controllers\Api\v1\Mobile\SupportController as AppSupportController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.')->group(function () {
@@ -36,6 +37,8 @@ Route::prefix('v1')->name('api.')->group(function () {
     Route::get('organizations/{id}', [AppOrganizationController::class, 'show'])->whereNumber('id')->name('organizations.show');
     Route::get('clinics', [AppClinicController::class, 'index'])->name('clinics.index');
     Route::get('clinics/{id}', [AppClinicController::class, 'show'])->whereNumber('id')->name('clinics.show');
+
+    Route::get('support', [AppSupportController::class, 'show'])->name('support.show');
 
     Route::middleware('auth:app')->group(function () {
         Route::post('auth/logout', [AppAuthController::class, 'logout'])->name('auth.logout');

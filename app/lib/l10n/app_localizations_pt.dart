@@ -51,6 +51,47 @@ class AppLocalizationsPt extends AppLocalizations {
   String get retry => 'Tentar novamente';
 
   @override
+  String get aboutTitle => 'Sobre';
+
+  @override
+  String get aboutText => 'Adoção responsável e supervisionada de animais.';
+
+  @override
+  String get aboutAuthor => 'Criador';
+
+  @override
+  String get aboutBio =>
+      'Analista de sistemas e programador, de Porto Alegre. Programa desde 2000, com profundo conhecimento em sistemas de automação de lojas.';
+
+  @override
+  String get aboutEducation =>
+      'Tecnólogo em Análise e Desenvolvimento de Sistemas (Anhanguera, 2022)';
+
+  @override
+  String get aboutAssistant => 'IA que ajudou a construir o app';
+
+  @override
+  String get aboutLicenses => 'Licenças de código aberto';
+
+  @override
+  String get supportTitle => 'Apoie o Custo Amigo';
+
+  @override
+  String get supportText =>
+      'O Custo Amigo é gratuito. A sua doação vai para quem desenvolve e mantém o app (servidor e melhorias), não para as ONGs nem para os animais.';
+
+  @override
+  String get supportCopyCode => 'Copiar código PIX';
+
+  @override
+  String get supportUnavailable => 'As doações ainda não estão disponíveis';
+
+  @override
+  String offlineData(String time) {
+    return 'Sem ligação. Dados de $time';
+  }
+
+  @override
   String get requiredField => 'Campo obrigatório';
 
   @override

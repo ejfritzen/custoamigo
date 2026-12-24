@@ -116,6 +116,22 @@ class AppDrawer extends ConsumerWidget {
                   selected: location == '/profile',
                   onTap: () => go('/profile'),
                 ),
+                _Tile(
+                  icon: Icons.favorite_outline,
+                  label: l.supportTitle,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    context.push('/support');
+                  },
+                ),
+                _Tile(
+                  icon: Icons.info_outline,
+                  label: l.aboutTitle,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    context.push('/about');
+                  },
+                ),
               ],
             ),
           ),

@@ -18,6 +18,7 @@ x-flutter: &flutter
     - .:/app
     - pub-cache:/pub-cache
     - gradle-cache:/root/.gradle
+    - android-home:/root/.android
 
 services:
   flutter:
@@ -38,3 +39,4 @@ services:
 volumes:
   pub-cache:
   gradle-cache:
+  android-home:

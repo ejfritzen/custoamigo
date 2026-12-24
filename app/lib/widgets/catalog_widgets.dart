@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../core/labels.dart';
@@ -20,11 +21,12 @@ class NetworkPhoto extends StatelessWidget {
       child: Icon(icon, color: AppColors.iconGreen.withValues(alpha: 0.5), size: 40),
     );
     if (url == null || url!.isEmpty) return fallback;
-    return Image.network(
-      url!,
+    // kept on the phone, so photos already seen also show without network
+    return CachedNetworkImage(
+      imageUrl: url!,
       fit: fit,
-      loadingBuilder: (context, child, progress) => progress == null ? child : fallback,
-      errorBuilder: (_, _, _) => fallback,
+      placeholder: (_, _) => fallback,
+      errorWidget: (_, _, _) => fallback,
     );
   }
 }

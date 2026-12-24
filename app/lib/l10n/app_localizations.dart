@@ -184,6 +184,78 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retry;
 
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible, supervised pet adoption.'**
+  String get aboutText;
+
+  /// No description provided for @aboutAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get aboutAuthor;
+
+  /// No description provided for @aboutBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Systems analyst and programmer from Porto Alegre, Brazil. Programming since 2000, with deep experience in retail store automation systems.'**
+  String get aboutBio;
+
+  /// No description provided for @aboutEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree in Systems Analysis and Development (Anhanguera, 2022)'**
+  String get aboutEducation;
+
+  /// No description provided for @aboutAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'AI that helped build the app'**
+  String get aboutAssistant;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licenses'**
+  String get aboutLicenses;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Custo Amigo'**
+  String get supportTitle;
+
+  /// No description provided for @supportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Custo Amigo is free. Your donation goes to whoever develops and keeps the app running (server and improvements), not to the ONGs or animals.'**
+  String get supportText;
+
+  /// No description provided for @supportCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy PIX code'**
+  String get supportCopyCode;
+
+  /// No description provided for @supportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations are not available yet'**
+  String get supportUnavailable;
+
+  /// No description provided for @offlineData.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Data saved on {time}'**
+  String offlineData(String time);
+
   /// No description provided for @requiredField.
   ///
   /// In en, this message translates to:

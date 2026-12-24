@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/auth/auth_controller.dart';
+import 'offline_cache.dart';
 import 'server_config.dart';
 import 'token_storage.dart';
 
@@ -44,7 +45,7 @@ final dioProvider = Provider<Dio>((ref) {
   final server = ref.watch(serverUrlProvider);
   final dio = Dio(BaseOptions(
     baseUrl: '$server/api/v1',
-    connectTimeout: const Duration(seconds: 15),
+    connectTimeout: const Duration(seconds: 8),
     receiveTimeout: const Duration(seconds: 20),
     headers: {'Accept': 'application/json'},
   ));
@@ -63,6 +64,9 @@ final dioProvider = Provider<Dio>((ref) {
       handler.next(error);
     },
   ));
+
+  // after the 401 handling: it only acts when the server does not answer
+  dio.interceptors.add(OfflineCache());
 
   return dio;
 });

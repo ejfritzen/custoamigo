@@ -51,6 +51,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutText => 'Responsible, supervised pet adoption.';
+
+  @override
+  String get aboutAuthor => 'Creator';
+
+  @override
+  String get aboutBio =>
+      'Systems analyst and programmer from Porto Alegre, Brazil. Programming since 2000, with deep experience in retail store automation systems.';
+
+  @override
+  String get aboutEducation =>
+      'Degree in Systems Analysis and Development (Anhanguera, 2022)';
+
+  @override
+  String get aboutAssistant => 'AI that helped build the app';
+
+  @override
+  String get aboutLicenses => 'Open source licenses';
+
+  @override
+  String get supportTitle => 'Support Custo Amigo';
+
+  @override
+  String get supportText =>
+      'Custo Amigo is free. Your donation goes to whoever develops and keeps the app running (server and improvements), not to the ONGs or animals.';
+
+  @override
+  String get supportCopyCode => 'Copy PIX code';
+
+  @override
+  String get supportUnavailable => 'Donations are not available yet';
+
+  @override
+  String offlineData(String time) {
+    return 'Offline. Data saved on $time';
+  }
+
+  @override
   String get requiredField => 'Required field';
 
   @override

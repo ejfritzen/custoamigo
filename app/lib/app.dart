@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/locale_controller.dart';
 import 'core/theme.dart';
+import 'features/about/about_screen.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/forgot_password_screen.dart';
 import 'features/auth/login_screen.dart';
@@ -24,7 +25,9 @@ import 'features/profile/edit_profile_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'features/settings/server_settings_screen.dart';
 import 'features/shell.dart';
+import 'features/support/support_screen.dart';
 import 'l10n/app_localizations.dart';
+import 'widgets/offline_banner.dart';
 
 /// Lets go_router re-run its redirect whenever the auth state changes.
 class _AuthRefresh extends ChangeNotifier {
@@ -113,6 +116,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => AnimalFormScreen(id: int.parse(state.pathParameters['id']!)),
       ),
       GoRoute(
+        path: '/about',
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: '/support',
+        parentNavigatorKey: _rootKey,
+        builder: (_, _) => const SupportScreen(),
+      ),
+      GoRoute(
         path: '/profile/edit',
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const EditProfileScreen(),
@@ -150,6 +163,7 @@ class PersonalApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
+      builder: (_, child) => OfflineBanner(child: child!),
     );
   }
 }
