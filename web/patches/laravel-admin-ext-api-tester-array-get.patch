@@ -1,0 +1,33 @@
+--- a/src/ApiTesterController.php	2026-12-24 10:46:24.736478725 -0300
++++ b/src/ApiTesterController.php	2026-12-24 10:46:24.741340369 -0300
+@@ -30,8 +30,8 @@
+         $user = $request->get('user');
+         $all = $request->all();
+ 
+-        $keys = array_get($all, 'key', []);
+-        $vals = array_get($all, 'val', []);
++        $keys = \Illuminate\Support\Arr::get($all, 'key', []);
++        $vals = \Illuminate\Support\Arr::get($all, 'val', []);
+ 
+         ksort($keys);
+         ksort($vals);
+@@ -39,7 +39,7 @@
+         $parameters = [];
+ 
+         foreach ($keys as $index => $key) {
+-            $parameters[$key] = array_get($vals, $index);
++            $parameters[$key] = \Illuminate\Support\Arr::get($vals, $index);
+         }
+ 
+         $parameters = array_filter($parameters, function ($key) {
+--- a/src/ApiTester.php	2026-12-24 10:46:24.726394729 -0300
++++ b/src/ApiTester.php	2026-12-24 10:46:24.732590135 -0300
+@@ -265,7 +265,7 @@
+         if ($comment) {
+             $parameters = [];
+             preg_match_all('/\@SWG\\\Parameter\(\n(.*?)\)\n/s', $comment, $matches);
+-            foreach (array_get($matches, 1, []) as $item) {
++            foreach (\Illuminate\Support\Arr::get($matches, 1, []) as $item) {
+                 preg_match_all('/(\w+)=[\'"]?([^\r\n"]+)[\'"]?,?\n/s', $item, $match);
+                 if (count($match) == 3) {
+                     $match[2] = array_map(function ($val) {

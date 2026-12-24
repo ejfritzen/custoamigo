@@ -1,0 +1,198 @@
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-display: swap; src: url('../fonts/montserrat/Montserrat-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-display: swap; src: url('../fonts/montserrat/Montserrat-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-display: swap; src: url('../fonts/montserrat/Montserrat-ExtraBold.ttf') format('truetype'); }
+/* Tema da aplicacao: troque as cores aqui. */
+:root {
+    --brand-primary: #1f2a44;
+    --brand-accent: #3b82f6;
+}
+
+.skin-blue-light .main-header .logo,
+.skin-blue-light .main-header .logo:hover,
+.skin-blue-light .main-header .navbar { background-color: var(--brand-primary); color: #fff; }
+.skin-blue-light .main-header .sidebar-toggle:hover { background-color: var(--brand-accent); }
+.btn-primary { background-color: var(--brand-accent); border-color: var(--brand-accent); }
+.brand-stripe { height: 3px; width: 100%; background: var(--brand-accent); }
+
+/* Skin black: o AdminLTE deixa o topo branco; aqui fica tudo preto. */
+.skin-black { --brand-primary: #000; --brand-accent: #222; }
+
+.skin-black .main-header { box-shadow: none; }
+.skin-black .main-header .logo,
+.skin-black .main-header .logo:hover,
+.skin-black .main-header .navbar { background-color: #000; color: #fff; border-color: #222; }
+.skin-black .main-header .navbar .nav > li > a,
+.skin-black .main-header .navbar .sidebar-toggle { color: #fff; border-color: #222; }
+.skin-black .main-header .navbar .nav > li > a:hover,
+.skin-black .main-header .navbar .nav > li > a:focus,
+.skin-black .main-header .navbar .nav .open > a,
+.skin-black .main-header .navbar .sidebar-toggle:hover { background-color: #222; color: #fff; }
+
+.skin-black .wrapper,
+.skin-black .main-sidebar,
+.skin-black .left-side { background-color: #0d0d0d; }
+.skin-black .sidebar-menu > li:hover > a,
+.skin-black .sidebar-menu > li.active > a,
+.skin-black .sidebar-menu > li > .treeview-menu { background-color: #1a1a1a; }
+
+.skin-black .btn-primary,
+.skin-black .btn-primary:hover,
+.skin-black .btn-primary:focus,
+.skin-black .btn-primary:active { background-color: #111; border-color: #000; color: #fff; }
+.skin-black .btn-primary:hover { background-color: #333; }
+.skin-black .box.box-primary,
+.skin-black .box.box-info { border-top-color: #000; }
+.skin-black .pagination > .active > a,
+.skin-black .pagination > .active > span { background-color: #111; border-color: #111; }
+
+/* Skin black: conteudo escuro. */
+.skin-black { --bg: #121212; --surface: #1c1c1c; --surface-2: #262626; --line: #333; --text: #ddd; --muted: #999; --link: #8ab4f8; color-scheme: dark; }
+
+body.skin-black,
+.skin-black .content-wrapper,
+.skin-black .right-side { background-color: var(--bg); color: var(--text); }
+.skin-black a { color: var(--link); }
+.skin-black .content-header > h1 { color: var(--text); }
+.skin-black .content-header > h1 > small,
+.skin-black .content-header > .breadcrumb > li,
+.skin-black .help-block,
+.skin-black .text-muted { color: var(--muted); }
+
+.skin-black .main-footer { background: #000; border-color: var(--line); color: var(--muted); }
+
+.skin-black .box,
+.skin-black .box-header,
+.skin-black .box-body,
+.skin-black .box-footer,
+.skin-black .nav-tabs-custom,
+.skin-black .nav-tabs-custom > .tab-content,
+.skin-black .panel,
+.skin-black .panel-body,
+.skin-black .panel-heading,
+.skin-black .panel-footer,
+.skin-black .well,
+.skin-black .info-box,
+.skin-black .modal-content,
+.skin-black .popover,
+.skin-black .popover-content,
+.skin-black .popover-title,
+.skin-black .swal2-popup { background-color: var(--surface); color: var(--text); border-color: var(--line); }
+.skin-black .box { box-shadow: none; border-top-color: var(--line); }
+.skin-black .box-title,
+.skin-black .swal2-title,
+.skin-black .swal2-content,
+.skin-black .product-title { color: var(--text); }
+.skin-black .box-header.with-border,
+.skin-black .box-footer,
+.skin-black .modal-header,
+.skin-black .modal-footer,
+.skin-black .nav-tabs-custom > .nav-tabs { border-color: var(--line); }
+.skin-black .nav-tabs-custom > .nav-tabs > li > a { color: var(--muted); }
+.skin-black .nav-tabs-custom > .nav-tabs > li.active > a { background: var(--surface-2); color: var(--text); border-color: var(--line); }
+.skin-black .close { color: #fff; }
+.skin-black hr { border-color: var(--line); }
+
+.skin-black .table,
+.skin-black .table > thead > tr > th,
+.skin-black .table > tbody > tr > th,
+.skin-black .table > tbody > tr > td,
+.skin-black .table > tfoot > tr > td,
+.skin-black .table-bordered { border-color: var(--line); color: var(--text); }
+.skin-black .table-striped > tbody > tr:nth-of-type(odd) { background-color: #212121; }
+.skin-black .table-hover > tbody > tr:hover,
+.skin-black .table > tbody > tr.selected { background-color: var(--surface-2); }
+.skin-black .products-list > .item { background: var(--surface); border-color: var(--line); }
+
+.skin-black .form-control,
+.skin-black .input-group-addon,
+.skin-black .select2-container--default .select2-selection--single,
+.skin-black .select2-container--default .select2-selection--multiple,
+.skin-black .select2-dropdown,
+.skin-black .select2-search__field,
+.skin-black .file-caption,
+.skin-black .file-preview,
+.skin-black .bootstrap-duallistbox-container select,
+.skin-black .swal2-input { background-color: var(--surface-2); border-color: var(--line); color: var(--text); }
+.skin-black .form-control[readonly],
+.skin-black .form-control[disabled] { background-color: var(--surface); }
+.skin-black .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--text); }
+.skin-black .select2-container--default .select2-results__option[aria-selected=true] { background-color: var(--line); }
+.skin-black .select2-container--default .select2-selection--multiple .select2-selection__choice { background-color: #000; border-color: var(--line); color: var(--text); }
+.skin-black .icheckbox_minimal-blue,
+.skin-black .iradio_minimal-blue { filter: invert(.85); }
+
+.skin-black .btn-default,
+.skin-black .btn-twitter,
+.skin-black .btn-dropbox { background-color: var(--surface-2); border-color: var(--line); color: var(--text); }
+.skin-black .btn-default:hover,
+.skin-black .btn-default:focus,
+.skin-black .btn-default.active,
+.skin-black .open > .btn-default { background-color: var(--line); color: #fff; }
+
+.skin-black .dropdown-menu,
+.skin-black .navbar-nav > .user-menu > .dropdown-menu > .user-footer,
+.skin-black .navbar-nav > .user-menu > .dropdown-menu > li.user-header { background-color: var(--surface-2); border-color: var(--line); color: var(--text); }
+.skin-black .dropdown-menu > li > a { color: var(--text); }
+.skin-black .dropdown-menu > li > a:hover { background-color: var(--line); }
+.skin-black .navbar-nav > .user-menu > .dropdown-menu > li.user-header > p { color: var(--text); }
+
+.skin-black .pagination > li > a,
+.skin-black .pagination > li > span,
+.skin-black .pagination > .disabled > span { background-color: var(--surface-2); border-color: var(--line); color: var(--text); }
+
+.skin-black .dd-handle,
+.skin-black .dd3-content { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+.skin-black pre,
+.skin-black code { background-color: #000; border-color: var(--line); color: #e6db74; }
+
+.skin-black.login-page .login-box-body { background: var(--surface); color: var(--text); }
+.skin-black.login-page .login-logo,
+.skin-black.login-page .login-box-msg,
+.skin-black.login-page .checkbox { color: var(--text); }
+.skin-black.login-page { background: var(--bg) !important; }
+.skin-black a.btn:not(.btn-default):not(.btn-twitter):not(.btn-dropbox) { color: #fff; }
+.skin-black a.btn-default { color: var(--text); }
+.skin-black .main-header .navbar .navbar-custom-menu .navbar-nav > li > a,
+.skin-black .main-header .navbar .navbar-right > li > a,
+.skin-black .main-header > .logo { border-color: #222; }
+
+/* Skin black nas paginas fora do painel (/api-docs, recuperar senha). */
+body.skin-black.plain-layout,
+.skin-black.plain-layout .card-body { background-color: var(--bg) !important; color: var(--text); }
+.skin-black.plain-layout .card { background-color: var(--surface); border-color: var(--line); }
+.skin-black.plain-layout .card .card .card-body { background-color: var(--surface) !important; }
+.skin-black.plain-layout .card-title { color: var(--text) !important; }
+.skin-black.plain-layout .text-muted { color: var(--muted) !important; }
+.skin-black.plain-layout .card-header { background-color: #000 !important; border-color: var(--line); color: var(--text); }
+.skin-black.plain-layout .card a.btn { border: 1px solid #555 !important; }
+.skin-black.plain-layout .form-control { background-color: var(--surface-2); border-color: var(--line); color: var(--text); }
+.skin-black.plain-layout .navbar-brand span { color: #fff !important; }
+.skin-black #docs-frame { background: #1b1b1b; }
+
+/* ---------- Cantos arredondados e cartoes (valem em qualquer skin) ---------- */
+:root { --radius: 16px; --radius-sm: 8px; --card-bg: #fff; --card-line: #e5e9f2; --card-soft: #f7f8fc; --card-number: #24335c; --card-label: #667085; --card-icon: #e6e9f2; --card-link: #3355e6; }
+.skin-black { --card-bg: #1c1c1c; --card-line: #333; --card-soft: #232323; --card-number: #fff; --card-label: #aaa; --card-icon: #2e2e2e; --card-link: #8ab4f8; }
+
+body, h1, h2, h3, h4, h5, h6, .main-header .logo { font-family: 'Montserrat', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif; }
+
+.box, .nav-tabs-custom, .info-box, .modal-content, .swal2-popup, .login-box-body { border-radius: var(--radius); }
+.box { border: 1px solid var(--card-line); box-shadow: none; }
+.box-header { border-radius: var(--radius) var(--radius) 0 0; }
+.box-footer { border-radius: 0 0 var(--radius) var(--radius); }
+.btn, .form-control, .input-group-addon, .dropdown-menu, .pagination > li > a, .pagination > li > span,
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple { border-radius: var(--radius-sm); }
+.input-group .input-group-addon:first-child, .btn-group > .btn:not(:last-child) { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.input-group .form-control:last-child, .btn-group > .btn:not(:first-child) { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+body .small-box { border-radius: var(--radius); overflow: hidden; background-color: var(--card-bg) !important; color: var(--card-number) !important; border: 1px solid var(--card-line); box-shadow: none; }
+body .small-box > .inner { padding: 14px 16px; }
+body .small-box h3 { color: var(--card-number); font-weight: 800; }
+body .small-box p { color: var(--card-label); font-weight: 600; }
+body .small-box .icon { color: var(--card-icon); }
+body .small-box > a.small-box-footer { background: var(--card-soft); color: var(--card-link); border-top: 1px solid var(--card-line); padding: 5px 0; }
+body .small-box > a.small-box-footer:hover { background: var(--card-line); color: var(--card-number); }
+
+.brand-icon { height: 34px; width: 34px; vertical-align: middle; }
+.skin-black .form-horizontal div[style*="border-bottom: 1px solid #eee"] { border-color: var(--line) !important; }
+.skin-black .form-horizontal div[style*="border-bottom: 1px solid #eee"] > span { background-color: var(--surface) !important; color: var(--muted); }
