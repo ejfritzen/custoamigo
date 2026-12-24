@@ -1,6 +1,11 @@
-# Admin Base
+# Custo Amigo
 
-Base para painéis de administração: Laravel 13, laravel-admin, Passport, PostgreSQL, Docker (PHP 8.3).
+Adoção responsável de animais: painel e API em `web/` (criados a partir do Admin Base), app Flutter em `app/`.
+
+- ONGs, clínicas, animais e utilizadores do app: menu **Entities** do painel.
+- Os utilizadores do app (tabela `app_users`, guarda `auth:app`) são separados dos administradores do painel.
+- API do app: `/api/v1/...`, documentada em `/api-docs` (grupo Custo Amigo API). App: ver [app/README.md](app/README.md).
+- Melhorias da base: `git pull base master`.
 
 ## Arrancar
 
@@ -13,10 +18,10 @@ No primeiro arranque instala as dependências, cria o `.env`, o banco, o adminis
 
 | O quê | Onde |
 |---|---|
-| Painel | http://127.0.0.1:8090/admin (`admin@example.com` / `admin`) |
-| Documentação das APIs | http://127.0.0.1:8090/api-docs (índice por grupo, JSON e YAML; pública, sem login) |
-| Swagger | http://127.0.0.1:8090/api/documentation |
-| Banco | `127.0.0.1:5440`, `admin_base`, `postgres` / `admin` |
+| Painel | http://127.0.0.1:8180/admin (`admin@example.com` / `admin`) |
+| Documentação das APIs | http://127.0.0.1:8180/api-docs (índice por grupo, JSON e YAML; pública, sem login) |
+| Swagger | http://127.0.0.1:8180/api/documentation |
+| Banco | `127.0.0.1:5441`, `custoamigo`, `postgres` / `admin` |
 
 **Dados de exemplo:** com `IMPORT_DEMO_DATA=true` no `.env`, `php artisan db:seed` cria `manager@example.com` e
 `operator@example.com` (senha `secret123`) e 12 clientes fictícios.
@@ -27,10 +32,10 @@ No primeiro arranque instala as dependências, cria o `.env`, o banco, o adminis
 ## API de Clientes (exemplo)
 
 ```sh
-TOKEN=$(curl -s -X POST http://127.0.0.1:8090/api/v1/user-login -H 'Accept: application/json' \
+TOKEN=$(curl -s -X POST http://127.0.0.1:8180/api/v1/user-login -H 'Accept: application/json' \
   -d email=admin@example.com -d password=admin | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 
-curl -s http://127.0.0.1:8090/api/v1/customers -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN"
+curl -s http://127.0.0.1:8180/api/v1/customers -H 'Accept: application/json' -H "Authorization: Bearer $TOKEN"
 ```
 
 No Swagger: chame `POST /v1/user-login`, copie o `access_token` e cole em **Authorize**.

@@ -20,18 +20,27 @@ return [
         'auth.setting' => ['User setting', 'GET,PUT', '/auth/setting'],
         'auth.management' => ['Auth management', '', "/auth/users*\r\n/auth/roles*\r\n/auth/permissions*\r\n/auth/menu*\r\n/auth/logs*"],
         'customers' => ['Customers', '', '/customers*'],
+        'organizations' => ['Organizations', '', '/organizations*'],
+        'animals' => ['Animals', '', '/animals*'],
+        'clinics' => ['Clinics', '', '/clinics*'],
+        'app-users' => ['App users', '', '/app-users*'],
     ],
 
     'role-permissions' => [
         'administrator' => ['all-permission'],
-        'manager' => ['dashboard', 'auth.login', 'auth.setting', 'auth.management', 'customers'],
+        'manager' => ['dashboard', 'auth.login', 'auth.setting', 'auth.management', 'customers', 'organizations', 'animals', 'clinics', 'app-users'],
         'operator' => ['dashboard', 'auth.login', 'auth.setting'],
     ],
 
     // 'roles' vazio = visivel para todos
     'menu' => [
         ['slug' => 'root-dashboard', 'title' => 'Dashboard', 'icon' => 'fa-bar-chart', 'uri' => '/'],
-        ['slug' => 'root-customers', 'title' => 'Customers', 'icon' => 'fa-users', 'uri' => 'customers', 'roles' => ['administrator', 'manager']],
+        ['slug' => 'root-entities', 'title' => 'Entities', 'icon' => 'fa-cubes', 'uri' => '', 'roles' => ['administrator', 'manager'], 'children' => [
+            ['slug' => 'list-organizations', 'title' => 'Organizations', 'icon' => 'fa-heart', 'uri' => 'organizations'],
+            ['slug' => 'list-animals', 'title' => 'Animals', 'icon' => 'fa-paw', 'uri' => 'animals'],
+            ['slug' => 'list-clinics', 'title' => 'Clinics', 'icon' => 'fa-medkit', 'uri' => 'clinics'],
+            ['slug' => 'list-app-users', 'title' => 'App users', 'icon' => 'fa-users', 'uri' => 'app-users'],
+        ]],
         ['slug' => 'root-admin', 'title' => 'Admin', 'icon' => 'fa-tasks', 'uri' => '', 'roles' => ['administrator', 'manager'], 'children' => [
             ['slug' => 'list-users', 'title' => 'Users', 'icon' => 'fa-users', 'uri' => 'auth/users'],
             ['slug' => 'list-roles', 'title' => 'Roles', 'icon' => 'fa-user', 'uri' => 'auth/roles'],

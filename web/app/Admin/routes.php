@@ -23,6 +23,11 @@ Route::group([
     $router->get('scheduled-task-runs', 'ScheduledTaskRunController@index');
 
     // novos controlos: adicionar aqui e em config/acl.php
+    $router->resource('app-users', 'AppUserController');
+    $router->resource('organizations', 'OrganizationController');
+    $router->resource('animals', 'AnimalController');
+    $router->resource('clinics', 'ClinicController');
+
     $router->resource('customers', 'CustomerController');
 
     $router->get('passport/clients', 'PassportClientController@index');

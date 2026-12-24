@@ -94,7 +94,7 @@ return [
     | Html title for all pages.
     |
     */
-    'title' => 'Admin Base',
+    'title' => env('APP_NAME', 'Admin Base'),
 
     /*
     |--------------------------------------------------------------------------

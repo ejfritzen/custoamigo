@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Encore\Admin\Traits\DefaultDatetimeFormat;
 use App\Scopes\UserScope;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,7 @@ use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
+    use DefaultDatetimeFormat;
     use HasApiTokens, Notifiable, SoftDeletes, HasFactory;
 
     protected $table = 'admin_users';

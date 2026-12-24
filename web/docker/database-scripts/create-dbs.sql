@@ -1,1 +1,1 @@
-CREATE DATABASE admin_base TEMPLATE template0;
+CREATE DATABASE custoamigo TEMPLATE template0;

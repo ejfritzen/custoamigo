@@ -25,10 +25,10 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $this->call([...$acl, AdminTablesSeeder::class, PassportSeeder::class, ScheduledTasksSeeder::class]);
+        $this->call([...$acl, AdminTablesSeeder::class, PassportSeeder::class, AppPassportSeeder::class, ScheduledTasksSeeder::class]);
 
         if (config('base.import_demo_data')) {
-            $this->call([UsersTableSeeder::class, CustomersTableSeeder::class]);
+            $this->call([UsersTableSeeder::class, CustomersTableSeeder::class, CustoAmigoDemoSeeder::class]);
         }
     }
 }

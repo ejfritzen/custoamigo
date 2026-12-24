@@ -46,6 +46,12 @@ return [
             'provider' => 'users',
             'hash' => false,
         ],
+
+        // utilizadores do app mobile
+        'app' => [
+            'driver' => 'passport',
+            'provider' => 'app_users',
+        ],
     ],
 
     /*
@@ -71,6 +77,11 @@ return [
             'model' => App\Models\User::class,
         ],
 
+        'app_users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\AppUser::class,
+        ],
+
         // 'users' => [
         //     'driver' => 'database',
         //     'table' => 'users',
@@ -93,6 +104,13 @@ return [
     */
 
     'passwords' => [
+        'app_users' => [
+            'provider' => 'app_users',
+            'table' => 'app_password_resets',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
         'users' => [
             'provider' => 'users',
             'table' => 'password_resets',

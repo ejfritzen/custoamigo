@@ -1,0 +1,40 @@
+name: custoamigo-app
+
+# Flutter runs only inside Docker; nothing is installed on the host.
+#   docker compose run --rm flutter flutter pub get     (any flutter/dart command)
+#   docker compose up web                               -> http://localhost:8190
+# The container runs as root (the SDK in the image is root-owned); the wrapper
+# below hands the project files back to your user when the command ends.
+
+x-flutter: &flutter
+  image: ghcr.io/cirruslabs/flutter:stable
+  working_dir: /app
+  environment:
+    PUB_CACHE: /pub-cache
+    API_BASE_URL: ${API_BASE_URL:-http://localhost:8180}
+    OWNER: ${UID:-1000}:${GID:-1000}
+  entrypoint: ["/bin/sh", "-c", "\"$$@\"; rc=$$?; chown -R $$OWNER /app 2>/dev/null; exit $$rc", "--"]
+  volumes:
+    - .:/app
+    - pub-cache:/pub-cache
+    - gradle-cache:/root/.gradle
+
+services:
+  flutter:
+    <<: *flutter
+    profiles: ["tools"]
+
+  # Release build served statically (the debug dev server hangs in headless/containers).
+  # The first start builds the app (~2 min); later code changes need `docker compose up -d --force-recreate web`.
+  web:
+    <<: *flutter
+    command:
+      - sh
+      - -c
+      - flutter pub get && flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=$${API_BASE_URL} && (cp -f /app/dist/custoamigo.apk build/web/ 2>/dev/null; true) && cd build/web && python3 -m http.server 8190
+    ports:
+      - "8190:8190"
+
+volumes:
+  pub-cache:
+  gradle-cache:

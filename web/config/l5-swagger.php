@@ -25,6 +25,27 @@ return [
                 ],
             ],
         ],
+        'custoamigo' => [
+            'api' => [
+                'title' => 'Custo Amigo API',
+                'description' => 'Servicos do app mobile (adocao responsavel).',
+            ],
+            'routes' => [
+                'api' => 'api/documentation/custoamigo',
+                'docs' => 'docs/custoamigo',
+                'oauth2_callback' => 'api/oauth2-callback/custoamigo',
+            ],
+            'paths' => [
+                'use_absolute_path' => env('L5_SWAGGER_USE_ABSOLUTE_PATH', true),
+                'docs_json' => 'api-docs-custoamigo.json',
+                'docs_yaml' => 'api-docs-custoamigo.yaml',
+                'format_to_use_for_docs' => 'json',
+                'annotations' => [
+                    base_path('app/Http/Controllers/Controller.php'),
+                    base_path('app/Http/Controllers/Api/v1/Mobile'),
+                ],
+            ],
+        ],
         'customers' => [
             'api' => [
                 'title' => 'Customers API',
