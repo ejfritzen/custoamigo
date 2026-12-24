@@ -18,7 +18,9 @@ class AppDrawer extends ConsumerWidget {
     final location = GoRouterState.of(context).matchedLocation;
     List<EntityMenuItem> visible(MenuGroup group) => [
           for (final e in entityMenu)
-            if (e.group == group && user != null && e.types.contains(user.type)) e,
+            if (e.group == group &&
+              (user == null ? group == MenuGroup.entities : e.types.contains(user.type)))
+            e,
         ];
     final entities = visible(MenuGroup.entities);
     final mine = visible(MenuGroup.mine);
@@ -127,10 +129,8 @@ class AppDrawer extends ConsumerWidget {
                 _Tile(
                   icon: Icons.info_outline,
                   label: l.aboutTitle,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    context.push('/about');
-                  },
+                  selected: location == '/about',
+                  onTap: () => go('/about'),
                 ),
               ],
             ),
@@ -139,12 +139,16 @@ class AppDrawer extends ConsumerWidget {
           SafeArea(
             top: false,
             child: _Tile(
-              icon: Icons.logout,
-              label: l.signOut,
-              color: AppColors.danger,
+              icon: user == null ? Icons.login : Icons.logout,
+              label: user == null ? l.signIn : l.signOut,
+              color: user == null ? null : AppColors.danger,
               onTap: () {
                 Navigator.of(context).pop();
-                ref.read(authProvider.notifier).logout();
+                if (user == null) {
+                  context.go('/login');
+                } else {
+                  ref.read(authProvider.notifier).logout();
+                }
               },
             ),
           ),

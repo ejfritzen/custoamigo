@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/locale_controller.dart';
 
-const _names = {'en': 'English', 'es': 'Español', 'pt': 'Português'};
+const _names = {'en': 'English', 'es': 'Español', 'pt': 'Português (BR)'};
 
 /// Compact language menu (used on the login screen and in the profile).
 class LanguageButton extends ConsumerWidget {

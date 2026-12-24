@@ -1,5 +1,14 @@
 # Custo Amigo
 
+## Por publicar (app)
+
+- App web publicado no servidor (`app/publish-web.sh`): abre em `/`; o painel continua em `/admin`.
+- Animais, ONGs e clínicas visíveis sem conta, no app e na web.
+- QR Code PIX no topo do "Sobre"; fotos reais (CC0 ou domínio público) nos dados de exemplo.
+- Português (Brasil) como idioma padrão no app e no painel.
+- Ecrã inicial com fotos dos animais para adoção.
+- "Sobre" na barra de baixo, entre Início e Perfil, agora com o "Como funciona a adoção".
+
 ## Por publicar
 
 App 1.1.0+2.

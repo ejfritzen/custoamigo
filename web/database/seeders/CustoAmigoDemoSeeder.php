@@ -9,6 +9,7 @@ use App\Models\Organization;
 use App\Support\ImageStorage;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 /**
  * Dados ficticios para experimentar o app (so com IMPORT_DEMO_DATA=true). Pode correr varias vezes.
@@ -42,14 +43,14 @@ class CustoAmigoDemoSeeder extends Seeder
 
         // [nome, ONG, especie, sexo, porte, idade em meses, raca, cor, estado, cor da imagem]
         foreach ([
-            ['Cacau', 0, 'dog', 'female', 'medium', 36, 'SRD', 'Chocolate', 'available', null],
+            ['Cacau', 0, 'dog', 'female', 'medium', 36, 'SRD', 'Chocolate', 'available', '#6f4e37'],
             ['Thor', 0, 'dog', 'male', 'large', 24, 'Labrador (mix)', 'Caramelo', 'available', '#c8843c'],
-            ['Mel', 0, 'dog', 'female', 'small', 5, 'SRD', 'Branca e caramelo', 'available', '#d9a441'],
+            ['Mel', 0, 'dog', 'female', 'small', 5, 'SRD', 'Branca', 'available', '#d9a441'],
             ['Frida', 1, 'cat', 'female', 'small', 18, 'SRD', 'Tricolor', 'available', '#5b8c5a'],
             ['Simba', 1, 'cat', 'male', 'small', 8, 'SRD', 'Laranja', 'available', '#e07a3f'],
             ['Bolinha', 1, 'dog', 'male', 'medium', 60, 'SRD', 'Preto', 'in_process', '#4a5568'],
-            ['Nina', 1, 'other', 'female', 'small', 12, 'Coelho', 'Cinza', 'available', '#6b8fb5'],
-            ['Pingo', 0, 'dog', 'male', 'small', 3, 'SRD', 'Malhado', 'pending', '#8a6d5a'],
+            ['Nina', 1, 'other', 'female', 'small', 12, 'Coelho', 'Caramelo', 'available', '#6b8fb5'],
+            ['Pingo', 0, 'dog', 'male', 'small', 3, 'SRD', 'Rajado', 'pending', '#8a6d5a'],
         ] as [$name, $index, $species, $sex, $size, $age, $breed, $color, $status, $paint]) {
             $animal = Animal::firstOrCreate(['name' => $name, 'organization_id' => $organizations[$index]->id], [
                 'species' => $species, 'sex' => $sex, 'size' => $size, 'age_months' => $age,
@@ -60,9 +61,10 @@ class CustoAmigoDemoSeeder extends Seeder
                 'good_with_kids' => true, 'good_with_dogs' => $species === 'dog', 'good_with_cats' => $species === 'cat',
             ]);
             if (!$animal->photos()->exists()) {
-                $photo = $paint
-                    ? $this->image($name, $paint, "animals/{$animal->id}")
-                    : $this->photo(__DIR__ . '/demo/cacau.jpg', "animals/{$animal->id}");
+                $file = __DIR__ . '/demo/' . Str::lower($name) . '.jpg';
+                $photo = is_file($file)
+                    ? $this->photo($file, "animals/{$animal->id}")
+                    : $this->image($name, $paint, "animals/{$animal->id}");
                 $animal->photos()->create($photo + ['position' => 0]);
             }
         }

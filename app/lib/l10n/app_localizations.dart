@@ -184,6 +184,24 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retry;
 
+  /// No description provided for @guestText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account to take part.'**
+  String get guestText;
+
+  /// No description provided for @browseAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the animals without signing in'**
+  String get browseAsGuest;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:

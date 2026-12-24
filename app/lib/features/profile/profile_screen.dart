@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../../widgets/common.dart';
+import '../../widgets/guest_card.dart';
 import 'language_selector.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -14,7 +15,23 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final user = ref.watch(authProvider).value;
-    if (user == null) return const SizedBox.shrink();
+    if (user == null) {
+      return ListView(padding: EdgeInsets.zero, children: [
+        ScreenHeader(title: l.tabProfile),
+        const Padding(padding: EdgeInsets.all(20), child: GuestCard()),
+        ListTile(
+          leading: const Icon(Icons.language),
+          title: Text(l.language),
+          trailing: const LanguageButton(),
+        ),
+        ListTile(
+          leading: const Icon(Icons.dns_outlined),
+          title: Text(l.serverAddress),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/server'),
+        ),
+      ]);
+    }
 
     return ListView(
       padding: EdgeInsets.zero,

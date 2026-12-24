@@ -1,11 +1,11 @@
 {
-    "name": "CustoAmigo",
-    "short_name": "CustoAmigo",
+    "name": "Custo Amigo",
+    "short_name": "Custo Amigo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#14421E",
     "theme_color": "#14421E",
-    "description": "A new Flutter project.",
+    "description": "Adoção de animais, ONGs e clínicas parceiras.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

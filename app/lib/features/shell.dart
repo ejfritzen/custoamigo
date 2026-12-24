@@ -13,9 +13,10 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    // Branches: 0 home, 1 profile. Entities are reached from the side menu.
+    // Bar: home (branch 0), about (8) and profile (1). The lists are reached from the side menu.
     final items = <(int, IconData, String)>[
       (0, Icons.home_outlined, l.tabHome),
+      (8, Icons.info_outline, l.aboutTitle),
       (1, Icons.person_outline, l.tabProfile),
     ];
 

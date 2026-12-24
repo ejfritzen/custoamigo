@@ -50,7 +50,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       final signedIn = auth.value != null;
       const publicRoutes = {'/login', '/register', '/forgot', '/server'};
       final atPublic = publicRoutes.contains(state.matchedLocation);
-      if (!signedIn) return atPublic ? null : '/login';
+      // without an account: the public catalogue can be browsed; the rest asks to sign in
+      final path = state.matchedLocation;
+      final browsing = const {'/', '/profile', '/about', '/support'}.contains(path) ||
+          path.startsWith('/animals') ||
+          path.startsWith('/organizations') ||
+          path.startsWith('/clinics');
+      if (!signedIn) return atPublic || browsing ? null : '/login';
       if (atPublic && state.matchedLocation != '/server') return '/';
       return null;
     },
@@ -87,6 +93,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(path: '/my/clinic', builder: (_, _) => const MyClinicScreen()),
           ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
+          ]),
         ],
       ),
       // Full-screen routes above the tab bar.
@@ -116,11 +125,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => AnimalFormScreen(id: int.parse(state.pathParameters['id']!)),
       ),
       GoRoute(
-        path: '/about',
-        parentNavigatorKey: _rootKey,
-        builder: (_, _) => const AboutScreen(),
-      ),
-      GoRoute(
         path: '/support',
         parentNavigatorKey: _rootKey,
         builder: (_, _) => const SupportScreen(),
@@ -143,15 +147,16 @@ class PersonalApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authProvider);
     if (auth.isLoading) {
+      // no navigator here: in the browser it would rewrite the address to "/" and lose the link
       return MaterialApp(
         theme: buildTheme(),
         debugShowCheckedModeBanner: false,
-        home: const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator())),
       );
     }
 
     return MaterialApp.router(
-      title: 'Personal',
+      title: 'Custo Amigo',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       locale: ref.watch(localeProvider),

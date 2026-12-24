@@ -51,6 +51,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get guestText => 'Sign in or create an account to take part.';
+
+  @override
+  String get browseAsGuest => 'Browse the animals without signing in';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
   String get aboutTitle => 'About';
 
   @override

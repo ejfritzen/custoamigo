@@ -3,6 +3,7 @@
 Adoção responsável de animais: painel e API em `web/` (criados a partir do Admin Base), app Flutter em `app/`.
 
 - ONGs, clínicas, animais e utilizadores do app: menu **Entities** do painel.
+- App no navegador em http://127.0.0.1:8180/ (publicar com `app/publish-web.sh`); o painel fica em `/admin`.
 - Os utilizadores do app (tabela `app_users`, guarda `auth:app`) são separados dos administradores do painel.
 - API do app: `/api/v1/...`, documentada em `/api-docs` (grupo Custo Amigo API). App: ver [app/README.md](app/README.md).
 - Melhorias da base: `git pull base master`.

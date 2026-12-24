@@ -51,6 +51,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get retry => 'Tentar novamente';
 
   @override
+  String get guestText => 'Entre ou crie uma conta para participar.';
+
+  @override
+  String get browseAsGuest => 'Ver os animais sem entrar';
+
+  @override
+  String get seeAll => 'Ver todos';
+
+  @override
   String get aboutTitle => 'Sobre';
 
   @override
@@ -78,7 +87,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get supportText =>
-      'O Custo Amigo é gratuito. A sua doação vai para quem desenvolve e mantém o app (servidor e melhorias), não para as ONGs nem para os animais.';
+      'O Custo Amigo é gratuito. Sua doação vai para quem desenvolve e mantém o app (servidor e melhorias), não para as ONGs nem para os animais.';
 
   @override
   String get supportCopyCode => 'Copiar código PIX';
@@ -88,7 +97,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String offlineData(String time) {
-    return 'Sem ligação. Dados de $time';
+    return 'Sem conexão. Dados de $time';
   }
 
   @override

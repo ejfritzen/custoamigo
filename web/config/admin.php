@@ -439,12 +439,12 @@ return [
             // the value is used to show
             'languages' => [
                 'en' => 'English',
-                'pt-BR' => 'Portuguese - BR',
+                'pt-BR' => 'Português (Brasil)',
                 'es' => 'Spanish',
                 'pt' => 'Portuguese - PT'
             ],
             // default locale
-            'default' => 'en',
+            'default' => 'pt-BR',
             // if or not show multi-language login page, optional, default is true
             'show-login-page' => false,
             // if or not show multi-language navbar, optional, default is true

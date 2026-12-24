@@ -5,7 +5,10 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/' . config('admin.route.prefix'));
+// pagina publica: o app web publicado por app/publish-web.sh; sem ele, vai para o painel
+Route::get('/', fn () => is_file($page = public_path('app/index.html'))
+    ? response()->file($page)
+    : redirect('/' . config('admin.route.prefix')));
 Route::redirect('/login', '/' . config('admin.route.prefix') . '/auth/login')->name('login');
 
 Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('forgot-password');
