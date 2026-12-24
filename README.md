@@ -59,6 +59,11 @@ ficam no histórico. Um comando novo precisa de código e de entrar em
 
 Com `IMPORT_DEMO_DATA=true`, o `db:seed` cria um exemplo de cada (nomes começados por "Exemplo:").
 
+## Versões
+
+`MAIOR.MENOR.CORREÇÃO`: correção = só arranjos; menor = funcionalidade nova; maior = muda a instalação ou quebra
+clientes da API. Cada entrega tem a tag `vX.Y.Z` (no Admin Base, `base-vX.Y.Z`), o mesmo número em `APP_VERSION` e uma entrada no CHANGELOG.
+
 ## Onde mexer
 
 | Para | Ficheiro |
